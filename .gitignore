@@ -1,0 +1,14 @@
+# Virtual Environment
+venv/
+
+# Django database and sensitive files
+db.sqlite3
+/static_root/
+/media/
+
+# Python compiled files
+__pycache__/
+*.pyc
+
+# IDE files (if using VS Code)
+.vscode/ 

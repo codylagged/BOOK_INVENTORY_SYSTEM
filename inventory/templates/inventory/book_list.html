@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Book List{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Book Inventory</h2>
+        <a href="{% url 'book_create' %}" class="btn btn-primary">Add New Book</a>
+    </div>
+
+    <form method="GET" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="q" class="form-control" placeholder="Search by title or author" value="{{ request.GET.q }}">
+            <button class="btn btn-outline-secondary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Stock</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.isbn }}</td>
+                <td><span class="badge bg-{% if book.stock > 10 %}success{% elif book.stock > 0 %}warning{% else %}danger{% endif %}">{{ book.stock }}</span></td>
+                <td>
+                    <a href="{% url 'book_detail' book.pk %}" class="btn btn-sm btn-info">View</a>
+                    <a href="{% url 'book_update' book.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center">No books found in the inventory.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
